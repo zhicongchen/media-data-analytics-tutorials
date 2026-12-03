@@ -1,0 +1,2133 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta
+      content="Teaching portfolio: the hands-on Python tutorials Zhicong Chen designed and led for COM5508 Media Data Analytics at City University of Hong Kong."
+      name="description"
+    />
+    <meta content="Zhicong Chen" name="author" />
+    <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color" />
+    <meta content="#0e0e10" media="(prefers-color-scheme: dark)" name="theme-color" />
+    <meta content="COM5508 Media Data Analytics — Tutorials · Zhicong Chen" property="og:title" />
+    <meta
+      content="Seven Python notebooks that take postgraduate communication students from exploring a media dataset to building, validating and interpreting predictive models."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="https://zhicongchen.github.io/media-data-analytics-tutorials/" property="og:url" />
+    <script>
+      // Apply a saved theme choice before the page paints (shared with the homepage).
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) {}
+    </script>
+    <title>COM5508 Media Data Analytics — Tutorials · Zhicong Chen</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quattrocento+Sans:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ---------------------------------------------------------------
+         Design tokens — identical to zhicongchen.github.io
+         --------------------------------------------------------------- */
+      :root {
+        --paper: #ffffff;
+        --surface: #ffffff;
+        --ink: #111111;
+        --accent: #111111;
+        --on-dark: #ffffff;
+        --ink-soft: #333333;
+        --muted: #666666;
+        --line: rgba(0, 0, 0, 0.13);
+        --sunken: #f5f5f5;
+        --accent-text: #111111;
+        --accent-dark: #555555;
+        --accent-tint: rgba(0, 0, 0, 0.3);
+        --accent-wash: transparent;
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.07);
+        --panel: #111111;
+        --on-panel: #ffffff;
+        --on-panel-muted: rgba(255, 255, 255, 0.68);
+        --panel-line: rgba(255, 255, 255, 0.22);
+        --header-bg: rgba(255, 255, 255, 0.85);
+        color-scheme: light;
+
+        --sans: "Quattrocento Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+        --mono: "Quattrocento Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+        --code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        --max-width: 1180px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --paper: #0e0e10;
+          --surface: #151518;
+          --ink: #ececec;
+          --accent: #ececec;
+          --on-dark: #111111;
+          --ink-soft: #cfcfcf;
+          --muted: #9b9b9b;
+          --line: rgba(255, 255, 255, 0.14);
+          --sunken: #1c1c20;
+          --accent-text: #f2f2f2;
+          --accent-dark: #b5b5b5;
+          --accent-tint: rgba(255, 255, 255, 0.3);
+          --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+          --panel: #1e1e22;
+          --on-panel: #f0f0f0;
+          --on-panel-muted: rgba(240, 240, 240, 0.68);
+          --panel-line: rgba(255, 255, 255, 0.16);
+          --header-bg: rgba(14, 14, 16, 0.85);
+          color-scheme: dark;
+        }
+      }
+
+      :root[data-theme="dark"] {
+        --paper: #0e0e10;
+        --surface: #151518;
+        --ink: #ececec;
+        --accent: #ececec;
+        --on-dark: #111111;
+        --ink-soft: #cfcfcf;
+        --muted: #9b9b9b;
+        --line: rgba(255, 255, 255, 0.14);
+        --sunken: #1c1c20;
+        --accent-text: #f2f2f2;
+        --accent-dark: #b5b5b5;
+        --accent-tint: rgba(255, 255, 255, 0.3);
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+        --panel: #1e1e22;
+        --on-panel: #f0f0f0;
+        --on-panel-muted: rgba(240, 240, 240, 0.68);
+        --panel-line: rgba(255, 255, 255, 0.16);
+        --header-bg: rgba(14, 14, 16, 0.85);
+        color-scheme: dark;
+      }
+
+      /* ---------------------------------------------------------------
+         Base
+         --------------------------------------------------------------- */
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 82px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        line-height: 1.65;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.22em;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 890px;
+        margin-bottom: 20px;
+        font-size: clamp(2.5rem, 4.8vw, 4.3rem);
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        line-height: 1.02;
+      }
+
+      h1 b {
+        font-weight: 500;
+      }
+
+      h2 {
+        max-width: 850px;
+        margin-bottom: 18px;
+        font-size: clamp(2.05rem, 4.25vw, 3.9rem);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+        line-height: 1.02;
+      }
+
+      h3 {
+        font-size: 1.7rem;
+        font-weight: 400;
+        letter-spacing: -0.015em;
+        line-height: 1.15;
+      }
+
+      code {
+        font-family: var(--code);
+        font-size: 0.84em;
+      }
+
+      .container {
+        width: min(calc(100% - 40px), var(--max-width));
+        margin-inline: auto;
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 1000;
+        top: 12px;
+        left: 12px;
+        padding: 10px 14px;
+        transform: translateY(-160%);
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--on-dark);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      /* ---------------------------------------------------------------
+         Header / navigation
+         --------------------------------------------------------------- */
+      .site-header {
+        position: sticky;
+        z-index: 100;
+        top: 0;
+        border-bottom: 1px solid transparent;
+        background: var(--header-bg);
+        backdrop-filter: blur(18px);
+        transition:
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .site-header.scrolled {
+        border-color: var(--line);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .nav {
+        display: flex;
+        min-height: 70px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+        font-size: 0.72rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 0.015em;
+        text-decoration: none;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--ink);
+      }
+
+      .nav-end {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .theme-toggle {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        transition: border-color 150ms ease;
+      }
+
+      .theme-toggle:hover {
+        border-color: var(--ink);
+      }
+
+      .theme-toggle:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .theme-toggle svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .theme-toggle .icon-sun {
+        display: none;
+      }
+
+      :root[data-theme="dark"] .theme-toggle .icon-sun {
+        display: block;
+      }
+
+      :root[data-theme="dark"] .theme-toggle .icon-moon {
+        display: none;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .theme-toggle .icon-sun {
+          display: block;
+        }
+
+        :root:not([data-theme="light"]) .theme-toggle .icon-moon {
+          display: none;
+        }
+      }
+
+      .menu-button {
+        display: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      /* ---------------------------------------------------------------
+         Hero
+         --------------------------------------------------------------- */
+      .hero {
+        display: grid;
+        min-height: calc(100vh - 70px);
+        align-items: center;
+        padding: 92px 0 74px;
+      }
+
+      .hero-grid {
+        display: grid;
+        width: min(calc(100% - 40px), 1080px);
+        grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
+        align-items: start;
+        gap: clamp(32px, 3vw, 40px);
+      }
+
+      .hero-kicker {
+        margin-bottom: 18px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .hero-keywords {
+        display: flex;
+        flex-wrap: wrap;
+        margin: -4px 0 24px;
+        padding: 0;
+        list-style: none;
+        color: var(--muted);
+        font-size: 0.76rem;
+        letter-spacing: 0.03em;
+        line-height: 1.7;
+        text-transform: uppercase;
+      }
+
+      .hero-keywords li {
+        white-space: nowrap;
+      }
+
+      .hero-keywords li:not(:last-child)::after {
+        margin: 0 0.55em;
+        content: "·";
+      }
+
+      .hero-lede {
+        max-width: 700px;
+        margin-bottom: 22px;
+        font-size: clamp(1.18rem, 1.55vw, 1.35rem);
+        line-height: 1.48;
+        letter-spacing: -0.012em;
+      }
+
+      .hero-bio {
+        display: grid;
+        gap: 14px;
+        max-width: 700px;
+        margin-bottom: 32px;
+        color: var(--ink-soft);
+        font-size: clamp(0.96rem, 1.1vw, 1.05rem);
+        line-height: 1.68;
+      }
+
+      .hero-bio p {
+        margin: 0;
+      }
+
+      .hero-bio a,
+      .prose-link {
+        color: var(--ink);
+        font-weight: 500;
+        text-decoration: underline;
+        text-decoration-color: var(--accent-tint);
+        text-underline-offset: 0.22em;
+        transition: text-decoration-color 150ms ease;
+      }
+
+      .hero-bio a:hover,
+      .prose-link:hover {
+        text-decoration-color: var(--ink);
+      }
+
+      .hero-actions {
+        display: flex;
+        max-width: 850px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 10px 17px;
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          transform 150ms ease,
+          background 150ms ease,
+          color 150ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button.primary {
+        background: var(--ink);
+        color: var(--on-dark);
+      }
+
+      .button.secondary {
+        background: var(--surface);
+      }
+
+      .portrait-wrap {
+        display: grid;
+        max-width: 360px;
+        justify-items: start;
+      }
+
+      .portrait-role {
+        color: var(--accent-text);
+        font-size: clamp(0.76rem, 0.9vw, 0.86rem);
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        line-height: 1.55;
+        text-align: left;
+        text-transform: uppercase;
+      }
+
+      .portrait-role span {
+        display: block;
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      .hero-main {
+        align-self: center;
+      }
+
+      .hero-aside {
+        order: -1;
+        display: grid;
+        gap: 40px;
+      }
+
+      .hero-profile {
+        width: 100%;
+      }
+
+      .rail-title {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      /* A quiet vertical rail with a dot per session (the homepage's education list). */
+      .rail {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .rail li {
+        position: relative;
+        display: grid;
+        grid-template-columns: 62px 1fr;
+        column-gap: 12px;
+        align-items: baseline;
+        padding: 0 0 16px 24px;
+      }
+
+      .rail li:last-child {
+        padding-bottom: 0;
+      }
+
+      .rail li::before {
+        position: absolute;
+        top: 7px;
+        left: 0;
+        width: 9px;
+        height: 9px;
+        border: 1.5px solid var(--ink);
+        border-radius: 50%;
+        background: var(--paper);
+        content: "";
+      }
+
+      .rail li.capstone::before {
+        background: var(--ink);
+      }
+
+      .rail li:not(:last-child)::after {
+        position: absolute;
+        top: 20px;
+        bottom: 4px;
+        left: 4px;
+        width: 1px;
+        background: var(--line);
+        content: "";
+      }
+
+      .rail time {
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1.4;
+      }
+
+      .rail a {
+        font-size: 0.98rem;
+        font-weight: 700;
+        line-height: 1.35;
+        text-decoration: none;
+      }
+
+      .rail a:hover {
+        text-decoration: underline;
+      }
+
+      @media (min-width: 1100px) {
+        .hero-profile {
+          max-width: 360px;
+          padding-left: 41px;
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         Section scaffolding
+         --------------------------------------------------------------- */
+      .section {
+        padding: 112px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-heading {
+        display: grid;
+        grid-template-columns: minmax(190px, 0.42fr) minmax(0, 1fr);
+        gap: clamp(30px, 7vw, 100px);
+        margin-bottom: 58px;
+      }
+
+      .section-kicker {
+        color: var(--accent-text);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      .section-intro {
+        max-width: 760px;
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .section-intro + .section-intro {
+        margin-top: 14px;
+      }
+
+      .group-label {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin: 0 0 4px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--ink);
+        color: var(--accent-text);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .group-label span {
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      .block + .block {
+        margin-top: 56px;
+      }
+
+      /* ---------------------------------------------------------------
+         Course: facts, keywords, outcomes
+         --------------------------------------------------------------- */
+      .fact-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .fact {
+        padding-top: 13px;
+        border-top: 1px solid var(--line);
+      }
+
+      .fact strong {
+        display: block;
+        font-size: 2.3rem;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+
+      .fact span {
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      .method-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        padding: 28px 0;
+        box-shadow: inset 0 0 0 1px var(--line);
+        background: color-mix(in srgb, var(--ink) 11%, var(--surface));
+      }
+
+      .method-strip h3 {
+        margin: 0;
+        padding-inline: 27px;
+      }
+
+      .method-strip h3 small {
+        display: block;
+        margin-top: 8px;
+        color: var(--ink-soft);
+        font-size: 0.8rem;
+        letter-spacing: 0;
+      }
+
+      .method-list {
+        display: grid;
+        grid-column: 2 / span 2;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px 18px;
+        margin: 0;
+        padding: 0;
+        font-size: 0.95rem;
+        list-style: none;
+      }
+
+      .method-list li {
+        padding-inline: 27px;
+      }
+
+      .method-list li::before {
+        content: "↳ ";
+      }
+
+      .outcome-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-left: 1px solid var(--line);
+      }
+
+      .outcome-grid li {
+        display: flex;
+        flex-direction: column;
+        padding: 22px 20px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .outcome-grid .number {
+        margin-bottom: 14px;
+        font-size: 2.4rem;
+        line-height: 1;
+      }
+
+      .outcome-grid strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 1.05rem;
+        line-height: 1.3;
+      }
+
+      .outcome-grid p {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+
+      .outcome-grid .assessed {
+        margin-top: auto;
+        color: var(--muted);
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      /* ---------------------------------------------------------------
+         Tutorials
+         --------------------------------------------------------------- */
+      .pipeline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 0;
+        margin: 0 0 34px;
+        padding: 0;
+        list-style: none;
+        font-size: 0.82rem;
+      }
+
+      .pipeline li {
+        display: flex;
+        align-items: center;
+      }
+
+      .pipeline li:not(:last-child)::after {
+        margin: 0 10px;
+        color: var(--muted);
+        content: "→";
+      }
+
+      .pipeline a {
+        padding: 5px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: border-color 150ms ease;
+      }
+
+      .pipeline a:hover {
+        border-color: var(--ink);
+      }
+
+      .pipeline li.capstone a {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: var(--on-dark);
+      }
+
+      .tutorial-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .tutorial {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+
+      .tutorial-head {
+        padding: 26px 26px 22px;
+        background: var(--sunken);
+      }
+
+      .tutorial.capstone .tutorial-head {
+        background: var(--panel);
+        color: var(--on-panel);
+      }
+
+      .tutorial-kicker {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 6px 16px;
+        margin-bottom: 20px;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        opacity: 0.75;
+        text-transform: uppercase;
+      }
+
+      .tutorial-head h3 {
+        margin-bottom: 12px;
+        font-size: 1.45rem;
+        line-height: 1.25;
+      }
+
+      .tutorial-q {
+        margin: 0;
+        font-size: 0.95rem;
+        font-style: italic;
+        line-height: 1.55;
+        opacity: 0.85;
+      }
+
+      .tutorial-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 22px 26px 24px;
+      }
+
+      .steps {
+        display: grid;
+        gap: 8px;
+        margin: 0 0 18px;
+        padding: 0;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+        line-height: 1.5;
+        list-style: none;
+        counter-reset: step;
+      }
+
+      .steps li {
+        position: relative;
+        padding-left: 28px;
+        counter-increment: step;
+      }
+
+      .steps li::before {
+        position: absolute;
+        left: 0;
+        color: var(--muted);
+        content: counter(step, decimal-leading-zero);
+        font-size: 0.72rem;
+        line-height: 2;
+      }
+
+      .takeaway {
+        margin: 0 0 18px;
+        padding-left: 14px;
+        border-left: 2px solid var(--ink);
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      .takeaway b {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .tutorial-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-top: auto;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .chips li {
+        padding: 2px 8px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--ink-soft);
+        font-family: var(--code);
+        font-size: 0.7rem;
+        line-height: 1.6;
+      }
+
+      .notebook-link {
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .notebook-link:hover {
+        text-decoration: underline;
+      }
+
+      /* ---------------------------------------------------------------
+         Approach
+         --------------------------------------------------------------- */
+      .approach-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 22px;
+      }
+
+      .panel-card {
+        padding: 34px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+
+      .panel-card.feature {
+        border-top: 3px solid var(--accent);
+      }
+
+      .panel-card h3 {
+        margin-bottom: 8px;
+        font-size: clamp(1.5rem, 2.4vw, 2rem);
+      }
+
+      .panel-card > p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .principles {
+        display: grid;
+        gap: 18px;
+        margin: 24px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .principles li {
+        padding-left: 16px;
+        border-left: 2px solid var(--accent);
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.55;
+      }
+
+      .principles strong {
+        display: block;
+        margin-bottom: 2px;
+        color: var(--ink);
+        font-size: 1.05rem;
+      }
+
+      .evidence {
+        display: grid;
+        gap: 22px;
+      }
+
+      /* Model comparison: one series, so no legend; the title names it. */
+      .bars {
+        display: grid;
+        gap: 6px;
+        margin: 22px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .bar-row {
+        display: grid;
+        grid-template-columns: 128px minmax(0, 1fr) 46px;
+        align-items: center;
+        gap: 12px;
+        padding: 6px 0;
+        border-radius: 4px;
+        font-size: 0.88rem;
+      }
+
+      .bar-row:hover {
+        background: var(--sunken);
+      }
+
+      .bar-label {
+        color: var(--ink-soft);
+        line-height: 1.25;
+      }
+
+      .bar-track {
+        position: relative;
+        height: 18px;
+      }
+
+      .bar-fill {
+        width: var(--v);
+        height: 100%;
+        border-radius: 0 4px 4px 0;
+        background: color-mix(in srgb, var(--ink) 32%, var(--surface));
+      }
+
+      .bar-row.best .bar-fill {
+        background: var(--ink);
+      }
+
+      /* Majority-class baseline drawn as a reference line, not a bar. */
+      .bar-track::after {
+        position: absolute;
+        top: -6px;
+        bottom: -6px;
+        left: var(--baseline);
+        border-left: 1.5px dashed var(--muted);
+        content: "";
+      }
+
+      .bar-value {
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+
+      .bar-row.best .bar-value {
+        font-weight: 700;
+      }
+
+      .chart-note {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .chart-note .key {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .chart-note .key::before {
+        width: 0;
+        height: 14px;
+        border-left: 1.5px dashed var(--muted);
+        content: "";
+      }
+
+      .compare {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 20px;
+      }
+
+      .compare div {
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+
+      .compare strong {
+        display: block;
+        font-size: 1.7rem;
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.2;
+      }
+
+      .compare span {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      /* ---------------------------------------------------------------
+         Assessment
+         --------------------------------------------------------------- */
+      .assess-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .assess-card {
+        display: flex;
+        flex-direction: column;
+        padding: 27px;
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--accent-tint);
+        background: var(--surface);
+      }
+
+      .assess-card.highlight {
+        border-top-color: var(--accent);
+      }
+
+      .number {
+        display: block;
+        margin-bottom: 18px;
+        color: var(--accent-text);
+        font-size: 3.1rem;
+        line-height: 1;
+      }
+
+      .number small {
+        font-size: 1.4rem;
+      }
+
+      .assess-card h3 {
+        margin-bottom: 12px;
+        font-size: 1.4rem;
+      }
+
+      .assess-card p {
+        margin-bottom: 18px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        margin-top: auto;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .status-chip {
+        display: inline-block;
+        padding: 1px 8px;
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        color: var(--ink);
+        font-size: 0.64rem;
+        letter-spacing: 0.06em;
+      }
+
+      .reading-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 44px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .reading-grid li {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .reading-grid .kind {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .reading-grid a {
+        display: block;
+        font-size: 1.1rem;
+        font-weight: 700;
+        line-height: 1.4;
+        text-decoration: none;
+      }
+
+      .reading-grid a:hover {
+        text-decoration: underline;
+      }
+
+      .reading-grid .by {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .source-note {
+        margin: 28px 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      /* ---------------------------------------------------------------
+         Contact / footer
+         --------------------------------------------------------------- */
+      .contact-panel {
+        padding: clamp(42px, 8vw, 88px);
+        background: var(--panel);
+        color: var(--on-panel);
+      }
+
+      .contact-panel h2 {
+        max-width: 820px;
+      }
+
+      .contact-panel p {
+        max-width: 720px;
+        color: var(--on-panel-muted);
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .contact-links .button {
+        border-color: rgba(255, 255, 255, 0.35);
+        color: var(--on-panel);
+      }
+
+      .contact-links .button:hover {
+        border-color: var(--on-panel);
+        background: var(--on-panel);
+        color: var(--panel);
+      }
+
+      footer {
+        padding: 28px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        background: var(--panel);
+        color: rgba(255, 255, 255, 0.58);
+        font-size: 0.7rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 25px;
+      }
+
+      footer a {
+        color: inherit;
+      }
+
+      /* ---------------------------------------------------------------
+         Scroll reveal
+         --------------------------------------------------------------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 600ms ease,
+          transform 600ms ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         Responsive
+         --------------------------------------------------------------- */
+      @media (max-width: 1080px) {
+        .outcome-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          border-top: 1px solid var(--line);
+        }
+
+        .method-strip,
+        .method-list {
+          grid-template-columns: 1fr;
+        }
+
+        .method-list {
+          grid-column: auto;
+        }
+
+        .assess-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .menu-button {
+          display: block;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: 70px;
+          right: 20px;
+          left: 20px;
+          display: none;
+          padding: 18px;
+          border: 1px solid var(--line);
+          background: var(--surface);
+          box-shadow: var(--shadow);
+        }
+
+        .nav-links.open {
+          display: grid;
+        }
+
+        .hero {
+          min-height: auto;
+        }
+
+        .hero-grid,
+        .section-heading,
+        .approach-layout,
+        .tutorial-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-aside {
+          display: contents;
+        }
+
+        .portrait-wrap {
+          order: -1;
+          max-width: none;
+          justify-self: center;
+        }
+
+        .portrait-role {
+          text-align: center;
+        }
+
+        .hero-main h1 {
+          text-align: center;
+        }
+
+        .hero-main .hero-kicker,
+        .hero-keywords {
+          justify-content: center;
+          text-align: center;
+        }
+
+        .hero-profile {
+          order: 1;
+          padding-top: 28px;
+          border-top: 1px solid var(--line);
+        }
+
+        .fact-row {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 650px) {
+        .container {
+          width: min(calc(100% - 28px), var(--max-width));
+        }
+
+        .brand {
+          gap: 10px;
+          font-size: 1.15rem;
+          white-space: nowrap;
+        }
+
+        .nav-end {
+          gap: 14px;
+        }
+
+        .hero {
+          padding-top: 60px;
+        }
+
+        .section {
+          padding: 78px 0;
+        }
+
+        .outcome-grid,
+        .reading-grid,
+        .compare {
+          grid-template-columns: 1fr;
+        }
+
+        .tutorial-head,
+        .tutorial-body,
+        .panel-card {
+          padding-inline: 20px;
+        }
+
+        .method-strip h3,
+        .method-list li {
+          padding-inline: 21px;
+        }
+
+        .bar-row {
+          grid-template-columns: 96px minmax(0, 1fr) 42px;
+          font-size: 0.8rem;
+        }
+
+        .contact-panel {
+          padding: 64px 0;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="site-header">
+      <nav aria-label="Main navigation" class="nav container">
+        <a aria-label="Zhicong Chen, homepage" class="brand" href="https://zhicongchen.github.io/">
+          <span class="brand-mark">ZC</span>
+          <span>Zhicong Chen, Ph.D.</span>
+        </a>
+        <div class="nav-end">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#course">Course</a></li>
+            <li><a href="#tutorials">Tutorials</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#assessment">Assessment</a></li>
+          </ul>
+          <button aria-label="Switch to dark theme" class="theme-toggle" id="theme-toggle" type="button">
+            <svg aria-hidden="true" class="icon-moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+            <svg aria-hidden="true" class="icon-sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.3 4.3l1.4 1.4M18.3 18.3l1.4 1.4M2.5 12h2M19.5 12h2M4.3 19.7l1.4-1.4M18.3 5.7l1.4-1.4"/></svg>
+          </button>
+          <button aria-controls="nav-links" aria-expanded="false" class="menu-button" id="menu-button">Menu</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- =========================================================
+           Hero
+           ========================================================= -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-main reveal">
+            <div class="hero-kicker">Teaching portfolio · COM5508</div>
+            <h1>Media Data <b>Analytics</b></h1>
+            <ul aria-label="Course keywords" class="hero-keywords">
+              <li>Postgraduate</li>
+              <li>CityUHK</li>
+              <li>Spring 2019</li>
+              <li>Python</li>
+              <li>Machine learning</li>
+            </ul>
+            <p class="hero-lede">
+              Seven hands-on Python notebooks that take communication students from
+              their first <code>read_csv</code> to building, validating, and interpreting
+              predictive models of media data.
+            </p>
+            <div class="hero-bio">
+              <p>
+                In Spring 2019 I was the Teaching Assistant for <i>COM5508 Media Data
+                Analytics</i>, a postgraduate course in the
+                <a href="https://www.cityu.edu.hk/com/" rel="noreferrer" target="_blank">Department of Media and Communication</a>,
+                <a href="https://www.cityu.edu.hk/" rel="noreferrer" target="_blank">City University of Hong Kong</a>.
+                I designed and taught the weekly tutorials that turn each lecture's
+                concepts into working code.
+              </p>
+              <p>
+                The tutorials follow one real dataset, the IMDB 5000 movies, through
+                exploration, regression, classification, and clustering, then move to
+                text, with topic models of journal abstracts and sentiment in film
+                reviews. A closing demo puts the whole pipeline together.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <a class="button primary" href="#tutorials">Browse the tutorials ↓</a>
+              <a class="button secondary" href="https://github.com/zhicongchen/media-data-analytics-tutorials" rel="noreferrer" target="_blank">Notebooks on GitHub ↗</a>
+              <a class="button secondary" href="https://www.cityu.edu.hk/catalogue/pg/202627/course/COM5508.pdf" rel="noreferrer" target="_blank">Course syllabus ↗</a>
+            </div>
+          </div>
+
+          <div class="hero-aside reveal">
+            <div class="portrait-wrap">
+              <div class="portrait-role">
+                Teaching Assistant
+                <span>Zhicong Chen · Spring 2019</span>
+              </div>
+            </div>
+            <div class="hero-profile">
+              <p class="rail-title">Tutorial arc</p>
+              <ol class="rail">
+                <li><time>L4</time><a href="#t-l4">Exploring data</a></li>
+                <li><time>L5</time><a href="#t-l5">Regression</a></li>
+                <li><time>L6</time><a href="#t-l6">Classification</a></li>
+                <li><time>L7</time><a href="#t-l7">Clustering</a></li>
+                <li><time>L9</time><a href="#t-l9">Topic modeling</a></li>
+                <li><time>L10</time><a href="#t-l10">Sentiment analysis</a></li>
+                <li class="capstone"><time>Demo</time><a href="#t-demo">Predicting IMDb scores</a></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           01 / Course
+           ========================================================= -->
+      <section class="section" id="course">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="section-kicker">01 / The course</div>
+            <div>
+              <h2>Computational methods for communication students.</h2>
+              <p class="section-intro">
+                COM5508 trains students of communication and new media to analyze and
+                visualize numeric, text, and visual data from social media with
+                computational social science methods. The emphasis is on building,
+                validating, and applying predictive models of user behaviour, alongside
+                the policy and ethics questions that come with them: privacy, data
+                integrity, and open access.
+              </p>
+              <p class="section-intro">
+                The syllabus calls for "hands-on tutorials". Those are the part of the
+                course this page documents.
+              </p>
+            </div>
+          </div>
+
+          <div class="block reveal">
+            <div class="fact-row">
+              <div class="fact"><strong>3</strong><span>credit units · one semester</span></div>
+              <div class="fact"><strong>P5–P6</strong><span>postgraduate level, taught in English</span></div>
+              <div class="fact"><strong>100%</strong><span>continuous assessment, no exam</span></div>
+              <div class="fact"><strong>7</strong><span>tutorial notebooks, open on GitHub</span></div>
+            </div>
+          </div>
+
+          <div class="block method-strip reveal">
+            <h3>Keyword syllabus<small>Topics the course is built around</small></h3>
+            <ul class="method-list">
+              <li>Computational social science</li>
+              <li>Web analytics and data mining</li>
+              <li>Supervised learning: prediction and classification</li>
+              <li>Unsupervised learning: clustering</li>
+              <li>Recommender systems</li>
+              <li>Data visualization and dashboards</li>
+            </ul>
+          </div>
+
+          <div class="block reveal">
+            <p class="group-label">Course intended learning outcomes <span>5 CILOs</span></p>
+            <ol class="outcome-grid">
+              <li>
+                <span class="number">1</span>
+                <strong>Understand</strong>
+                <p>the principles and procedure of analyzing and visualizing social media data.</p>
+                <span class="assessed">Assessed in tasks 1 · 3</span>
+              </li>
+              <li>
+                <span class="number">2</span>
+                <strong>Explain</strong>
+                <p>core data-analytics techniques and the strengths and weaknesses of different computational approaches.</p>
+                <span class="assessed">Assessed in tasks 2 · 3</span>
+              </li>
+              <li>
+                <span class="number">3</span>
+                <strong>Interpret</strong>
+                <p>numerical, textual, and visual data to find patterns in user-generated content and behaviour.</p>
+                <span class="assessed">Assessed in tasks 1 · 2</span>
+              </li>
+              <li>
+                <span class="number">4</span>
+                <strong>Value</strong>
+                <p>ethical and socially responsible practice in data analysis and visualization.</p>
+                <span class="assessed">Assessed in tasks 1 · 3</span>
+              </li>
+              <li>
+                <span class="number">5</span>
+                <strong>Critique</strong>
+                <p>plans for studying social media content, both when designing them and when carrying them out.</p>
+                <span class="assessed">Assessed in tasks 2 · 3</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           02 / Tutorials
+           ========================================================= -->
+      <section class="section" id="tutorials">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="section-kicker">02 / Tutorials</div>
+            <div>
+              <h2>One dataset, one pipeline, one new method each week.</h2>
+              <p class="section-intro">
+                Each tutorial opens a Jupyter notebook beside the lecture of the same
+                number. The first four reuse the same table of 5,043 films, so students
+                spend their attention on the method rather than on learning a new
+                dataset. The last two move from numbers to text.
+              </p>
+            </div>
+          </div>
+
+          <ol aria-label="Tutorial sequence" class="pipeline reveal">
+            <li><a href="#t-l4">Explore</a></li>
+            <li><a href="#t-l5">Regress</a></li>
+            <li><a href="#t-l6">Classify</a></li>
+            <li><a href="#t-l7">Cluster</a></li>
+            <li><a href="#t-l9">Topics</a></li>
+            <li><a href="#t-l10">Sentiment</a></li>
+            <li class="capstone"><a href="#t-demo">End-to-end demo</a></li>
+          </ol>
+
+          <div class="tutorial-grid">
+            <!-- L4 -->
+            <article class="tutorial reveal" id="t-l4">
+              <header class="tutorial-head">
+                <div class="tutorial-kicker"><span>Lecture 4 · Exploration</span><span>NumPy, Pandas, Matplotlib</span></div>
+                <h3>NumPy, pandas, and Matplotlib</h3>
+                <p class="tutorial-q">What does audience attention look like, and which features move with a film's IMDb score?</p>
+              </header>
+              <div class="tutorial-body">
+                <ol class="steps">
+                  <li>Load the IMDB 5000 table (28 variables, 100 years, 66 countries) into a DataFrame.</li>
+                  <li>Separate numeric from categorical features; log-transform the skewed counts of likes, votes, and dollars.</li>
+                  <li>Plot each feature's distribution, then its relationship with <code>imdb_score</code>.</li>
+                  <li>Compare mean scores across languages, countries, years, and content ratings; dummy-code the categories.</li>
+                </ol>
+                <p class="takeaway"><b>Takeaway</b>Look before you model: most audience metrics are heavily right-skewed until logged.</p>
+                <div class="tutorial-foot">
+                  <ul class="chips"><li>pandas</li><li>numpy</li><li>matplotlib</li></ul>
+                  <a class="notebook-link" href="https://github.com/zhicongchen/media-data-analytics-tutorials/blob/main/L4-Tutorial-Numpy%2C%20Pandas%20and%20Matplotlib.ipynb" rel="noreferrer" target="_blank">Open notebook ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- L5 -->
+            <article class="tutorial reveal" id="t-l5">
+              <header class="tutorial-head">
+                <div class="tutorial-kicker"><span>Lecture 5 · Regression</span><span>Supervised learning</span></div>
+                <h3>From least squares to decision boundaries</h3>
+                <p class="tutorial-q">How much of a film's rating can its popularity signals explain, and how should the features be prepared?</p>
+              </header>
+              <div class="tutorial-body">
+                <ol class="steps">
+                  <li>Fit a linear regression on raw features, then on log-transformed and standardized ones, and compare R².</li>
+                  <li>Read a full OLS summary in <code>statsmodels</code> next to the scikit-learn estimates.</li>
+                  <li>Watch stochastic gradient descent diverge on unscaled data, then recover after standardization.</li>
+                  <li>Move to classification with logistic regression and linear discriminant analysis (US vs. Chinese films).</li>
+                </ol>
+                <p class="takeaway"><b>Takeaway</b>Feature preparation is part of the model: logging and scaling raised R² from 0.33 to 0.44.</p>
+                <div class="tutorial-foot">
+                  <ul class="chips"><li>scikit-learn</li><li>statsmodels</li></ul>
+                  <a class="notebook-link" href="https://github.com/zhicongchen/media-data-analytics-tutorials/blob/main/L5-Tutorial-Regression.ipynb" rel="noreferrer" target="_blank">Open notebook ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- L6 -->
+            <article class="tutorial reveal" id="t-l6">
+              <header class="tutorial-head">
+                <div class="tutorial-kicker"><span>Lecture 6 · Classification</span><span>Supervised learning</span></div>
+                <h3>Decision trees, neural networks, and honest evaluation</h3>
+                <p class="tutorial-q">Can we sort films into five score bands, and how do we know a classifier really works?</p>
+              </header>
+              <div class="tutorial-body">
+                <ol class="steps">
+                  <li>Bin <code>imdb_score</code> into five classes and set the majority-class baseline (66.6%).</li>
+                  <li>Dummy-code countries, languages, people, and multi-label genres for scikit-learn's CART trees.</li>
+                  <li>Train a decision tree, export it with Graphviz, and contrast training accuracy with 10-fold cross-validation.</li>
+                  <li>Compare a multilayer perceptron, logistic regression, and a random forest on the same folds.</li>
+                </ol>
+                <p class="takeaway"><b>Takeaway</b>A tree that scores 100% on its own training data scores 69% under cross-validation.</p>
+                <div class="tutorial-foot">
+                  <ul class="chips"><li>scikit-learn</li><li>graphviz</li></ul>
+                  <a class="notebook-link" href="https://github.com/zhicongchen/media-data-analytics-tutorials/blob/main/L6-Tutorial-Classification.ipynb" rel="noreferrer" target="_blank">Open notebook ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- L7 -->
+            <article class="tutorial reveal" id="t-l7">
+              <header class="tutorial-head">
+                <div class="tutorial-kicker"><span>Lecture 7 · Clustering</span><span>Unsupervised learning</span></div>
+                <h3>Finding audience segments with K-means and DBSCAN</h3>
+                <p class="tutorial-q">Without labels, do films fall into natural groups by Facebook likes and user votes?</p>
+              </header>
+              <div class="tutorial-body">
+                <ol class="steps">
+                  <li>Log-transform the attention metrics and pick two interpretable dimensions to cluster on.</li>
+                  <li>Partition the films with K-means and plot the clusters.</li>
+                  <li>Run density-based DBSCAN, which finds its own number of clusters and flags noise points.</li>
+                  <li>Compare the two solutions with the Davies–Bouldin index.</li>
+                </ol>
+                <p class="takeaway"><b>Takeaway</b>Different algorithms encode different ideas of what a cluster is. Validate with a metric and with your eyes.</p>
+                <div class="tutorial-foot">
+                  <ul class="chips"><li>scikit-learn</li><li>matplotlib</li></ul>
+                  <a class="notebook-link" href="https://github.com/zhicongchen/media-data-analytics-tutorials/blob/main/L7-Tutorial-Clustering.ipynb" rel="noreferrer" target="_blank">Open notebook ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- L9 -->
+            <article class="tutorial reveal" id="t-l9">
+              <header class="tutorial-head">
+                <div class="tutorial-kicker"><span>Lecture 9 · Text as data</span><span>Topic modeling</span></div>
+                <h3>Latent Dirichlet allocation on research abstracts</h3>
+                <p class="tutorial-q">What themes run through abstracts from the <i>Journal of Computer-Mediated Communication</i>?</p>
+              </header>
+              <div class="tutorial-body">
+                <ol class="steps">
+                  <li>Turn 68 abstracts into a document-term matrix (1,969 terms, English stop words removed).</li>
+                  <li>Fit a 10-topic LDA model.</li>
+                  <li>Read the model three ways: top words per topic, likely topics per word, and the topic mix of each document.</li>
+                </ol>
+                <p class="takeaway"><b>Takeaway</b>A topic model is a set of probability tables. Interpretation happens in reading them.</p>
+                <div class="tutorial-foot">
+                  <ul class="chips"><li>scikit-learn</li><li>CountVectorizer</li></ul>
+                  <a class="notebook-link" href="https://github.com/zhicongchen/media-data-analytics-tutorials/blob/main/L9-Tutorial-Topic%20Modeling%20with%20LDA.ipynb" rel="noreferrer" target="_blank">Open notebook ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- L10 -->
+            <article class="tutorial reveal" id="t-l10">
+              <header class="tutorial-head">
+                <div class="tutorial-kicker"><span>Lecture 10 · Text as data</span><span>Sentiment analysis</span></div>
+                <h3>Classifying film reviews with Naive Bayes</h3>
+                <p class="tutorial-q">Can a bag of words tell a positive review from a negative one, and which words decide?</p>
+              </header>
+              <div class="tutorial-body">
+                <ol class="steps">
+                  <li>Load 2,000 labelled reviews from NLTK's <code>movie_reviews</code> corpus and build word-presence features.</li>
+                  <li>Hold out 20% (400 reviews) and train a Naive Bayes classifier on the other 1,600.</li>
+                  <li>Inspect the most informative words, such as <i>outstanding</i> and <i>ludicrous</i>.</li>
+                  <li>Score new sentences written in class.</li>
+                </ol>
+                <p class="takeaway"><b>Takeaway</b>73.5% held-out accuracy from word presence alone, and a model whose reasoning you can read.</p>
+                <div class="tutorial-foot">
+                  <ul class="chips"><li>nltk</li></ul>
+                  <a class="notebook-link" href="https://github.com/zhicongchen/media-data-analytics-tutorials/blob/main/L10-Tutorial-Semantic%20Analysis.ipynb" rel="noreferrer" target="_blank">Open notebook ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Demo -->
+            <article class="tutorial capstone reveal" id="t-demo">
+              <header class="tutorial-head">
+                <div class="tutorial-kicker"><span>Capstone demo</span><span>Model for the group project</span></div>
+                <h3>Predicting IMDb scores, end to end</h3>
+                <p class="tutorial-q">Does adding more features always make a better model?</p>
+              </header>
+              <div class="tutorial-body">
+                <ol class="steps">
+                  <li>Frame the problem: choose the dependent variable and the predictors, then bin the score.</li>
+                  <li>Impute, transform, and standardize numeric features; split into training and test sets.</li>
+                  <li>Tune a random forest with grid-search cross-validation.</li>
+                  <li>Add genre dummies, then director and actor dummies, and test whether performance actually improves.</li>
+                </ol>
+                <p class="takeaway"><b>Takeaway</b>A complete, reproducible workflow students can adapt for their own group projects.</p>
+                <div class="tutorial-foot">
+                  <ul class="chips"><li>scikit-learn</li><li>GridSearchCV</li></ul>
+                  <a class="notebook-link" href="https://github.com/zhicongchen/media-data-analytics-tutorials/blob/main/COM5508-Demo-Predicting%20IMDB%20Scores.ipynb" rel="noreferrer" target="_blank">Open notebook ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Setup -->
+            <article class="tutorial reveal" id="t-setup">
+              <header class="tutorial-head">
+                <div class="tutorial-kicker"><span>Before the first tutorial</span><span>Setup</span></div>
+                <h3>Running the notebooks</h3>
+                <p class="tutorial-q">Everything runs locally in Jupyter on a standard scientific Python stack.</p>
+              </header>
+              <div class="tutorial-body">
+                <ol class="steps">
+                  <li>Install Anaconda (Python 3) and start Jupyter Notebook.</li>
+                  <li>Download <code>movie_metadata.csv</code> from the
+                    <a class="prose-link" href="https://www.kaggle.com/carolzhangdc/imdb-5000-movie-dataset" rel="noreferrer" target="_blank">IMDB 5000 Movie Dataset</a>
+                    on Kaggle and place it beside the notebooks.</li>
+                  <li>For L6, install Graphviz (<code>conda install python-graphviz</code>); for L10, fetch the NLTK corpus with <code>nltk.download('movie_reviews')</code>.</li>
+                  <li>Each notebook links to the scikit-learn API page and user guide for every method it uses.</li>
+                </ol>
+                <div class="tutorial-foot">
+                  <ul class="chips"><li>Python 3</li><li>Jupyter</li><li>Anaconda</li></ul>
+                  <a class="notebook-link" href="https://github.com/zhicongchen/media-data-analytics-tutorials" rel="noreferrer" target="_blank">Repository ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           03 / Approach
+           ========================================================= -->
+      <section class="section" id="approach">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="section-kicker">03 / Teaching approach</div>
+            <div>
+              <h2>Make the pitfalls happen in class, on purpose.</h2>
+              <p class="section-intro">
+                The notebooks are written so the common mistakes in applied machine
+                learning show up live, where they can be discussed, instead of later
+                in a student's project.
+              </p>
+            </div>
+          </div>
+
+          <div class="approach-layout">
+            <article class="panel-card feature reveal">
+              <h3>Design principles</h3>
+              <p>Four habits that run through every notebook.</p>
+              <ul class="principles">
+                <li>
+                  <strong>A running dataset</strong>
+                  The IMDB 5000 table returns in L4 to L7 and the demo, so each week
+                  adds a method to familiar data, and the results can be compared
+                  across weeks.
+                </li>
+                <li>
+                  <strong>Baseline first</strong>
+                  Before any model, students write down what guessing the most common
+                  class would score. Every model after that is judged against it.
+                </li>
+                <li>
+                  <strong>Validate, don't just fit</strong>
+                  Training accuracy and cross-validated accuracy sit side by side, so
+                  overfitting is something students see in the numbers.
+                </li>
+                <li>
+                  <strong>Learn to read the docs</strong>
+                  Each method links to its scikit-learn API page and user guide. This
+                  builds the self-directed learning that the individual exercises
+                  assess.
+                </li>
+              </ul>
+            </article>
+
+            <div class="evidence">
+              <figure class="panel-card reveal" style="margin: 0">
+                <h3>Which classifier beats the baseline?</h3>
+                <p>
+                  Mean 10-fold cross-validated accuracy predicting five IMDb score bands
+                  (L6). The dashed line is the majority-class baseline.
+                </p>
+                <ul aria-label="Cross-validated accuracy by model" class="bars" style="--baseline: 66.6%">
+                  <li class="bar-row best" title="Random forest: 0.731 mean 10-fold CV accuracy">
+                    <span class="bar-label">Random forest</span>
+                    <span class="bar-track"><span class="bar-fill" style="--v: 73.1%; display: block"></span></span>
+                    <span class="bar-value">0.731</span>
+                  </li>
+                  <li class="bar-row" title="Decision tree: 0.692 mean 10-fold CV accuracy (1.000 on training data)">
+                    <span class="bar-label">Decision tree</span>
+                    <span class="bar-track"><span class="bar-fill" style="--v: 69.2%; display: block"></span></span>
+                    <span class="bar-value">0.692</span>
+                  </li>
+                  <li class="bar-row" title="Neural network (MLP): 0.666 mean 10-fold CV accuracy">
+                    <span class="bar-label">Neural network</span>
+                    <span class="bar-track"><span class="bar-fill" style="--v: 66.6%; display: block"></span></span>
+                    <span class="bar-value">0.666</span>
+                  </li>
+                  <li class="bar-row" title="Logistic regression: 0.633 mean 10-fold CV accuracy">
+                    <span class="bar-label">Logistic regression</span>
+                    <span class="bar-track"><span class="bar-fill" style="--v: 63.3%; display: block"></span></span>
+                    <span class="bar-value">0.633</span>
+                  </li>
+                </ul>
+                <div class="chart-note">
+                  <span class="key">Baseline: always predict the most common band, 0.666</span>
+                  <span>Scale: 0 to 1</span>
+                </div>
+              </figure>
+
+              <article class="panel-card reveal">
+                <h3>Why scaling matters</h3>
+                <p>The same SGD regressor on the same logged features (L5), before and after standardization.</p>
+                <div class="compare">
+                  <div><strong>−2.3 × 10¹⁷</strong><span>R², unscaled: the optimizer diverges</span></div>
+                  <div><strong>0.43</strong><span>R², standardized: matches OLS (0.44)</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           04 / Assessment
+           ========================================================= -->
+      <section class="section" id="assessment">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="section-kicker">04 / Assessment &amp; readings</div>
+            <div>
+              <h2>Tutorial work counts toward the grade.</h2>
+              <p class="section-intro">
+                The course is assessed entirely through coursework. Tutorial tasks are
+                graded on the ability to reproduce the procedures and methods of social
+                media analysis and visualization from worked examples, and the notebooks
+                above are those examples.
+              </p>
+            </div>
+          </div>
+
+          <div class="assess-grid block">
+            <article class="assess-card highlight reveal">
+              <span class="number">30<small>%</small></span>
+              <h3>Class participation &amp; tutorial tasks</h3>
+              <p>Replicate the procedure and methods of social media data analysis and visualization from given examples.</p>
+              <div class="meta-line"><span>CILO 1 · 3 · 4</span><span class="status-chip">Tutorials</span></div>
+            </article>
+            <article class="assess-card reveal">
+              <span class="number">40<small>%</small></span>
+              <h3>Individual exercises</h3>
+              <p>Develop and test customized algorithms to analyse and visualize social media data, with self-directed learning beyond class.</p>
+              <div class="meta-line"><span>CILO 2 · 3 · 5</span></div>
+            </article>
+            <article class="assess-card reveal">
+              <span class="number">30<small>%</small></span>
+              <h3>Group project &amp; presentation</h3>
+              <p>Explore, analyse, and visualize social media data in teams, then explain the process and results with technical accuracy.</p>
+              <div class="meta-line"><span>CILO 1 · 2 · 4 · 5</span></div>
+            </article>
+          </div>
+
+          <div class="block reveal">
+            <p class="group-label">Reading list <span>Compulsory and additional</span></p>
+            <ul class="reading-grid">
+              <li>
+                <span class="kind">Compulsory · Free online</span>
+                <a href="http://ciml.info/" rel="noreferrer" target="_blank">A Course in Machine Learning</a>
+                <span class="by">Hal Daumé III (2015)</span>
+              </li>
+              <li>
+                <span class="kind">Compulsory · O'Reilly</span>
+                <a href="http://shop.oreilly.com/product/0636920030195.do" rel="noreferrer" target="_blank">Mining the Social Web</a>
+                <span class="by">Matthew A. Russell (2013)</span>
+              </li>
+              <li>
+                <span class="kind">Compulsory · O'Reilly</span>
+                <a href="http://shop.oreilly.com/product/0636920023784.do" rel="noreferrer" target="_blank">Python for Data Analysis</a>
+                <span class="by">Wes McKinney (2013)</span>
+              </li>
+              <li>
+                <span class="kind">Additional · Springer</span>
+                <a href="https://hastie.su.domains/ElemStatLearn/" rel="noreferrer" target="_blank">The Elements of Statistical Learning, 2nd ed.</a>
+                <span class="by">Trevor Hastie, Robert Tibshirani &amp; Jerome Friedman (2008)</span>
+              </li>
+            </ul>
+          </div>
+
+          <p class="source-note reveal">
+            Course description, learning outcomes, assessment, and readings are taken from the
+            <a class="prose-link" href="https://www.cityu.edu.hk/catalogue/pg/202627/course/COM5508.pdf" rel="noreferrer" target="_blank">CityUHK course catalogue record for COM5508</a>
+            (effective Semester A 2025/26). The tutorials are from the Spring 2019 offering.
+          </p>
+        </div>
+      </section>
+
+      <section class="contact-panel" id="contact">
+        <div class="container reveal">
+          <div class="section-kicker">Reuse</div>
+          <h2>The notebooks are open for teaching.</h2>
+          <p>
+            Instructors are welcome to adapt these tutorials for their own courses.
+            I'm always happy to talk about teaching computational methods to
+            communication students.
+          </p>
+          <div class="contact-links">
+            <a class="button" href="https://github.com/zhicongchen/media-data-analytics-tutorials" rel="noreferrer" target="_blank">GitHub repository ↗</a>
+            <a class="button" href="https://zhicongchen.github.io/#teaching" rel="noreferrer">All teaching ↗</a>
+            <a class="button" href="https://zhicongchen.github.io/" rel="noreferrer">Homepage ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>© <span id="year"></span> Zhicong Chen</span>
+        <span>COM5508 Media Data Analytics · City University of Hong Kong</span>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.getElementById("site-header");
+      const menuButton = document.getElementById("menu-button");
+      const navLinks = document.getElementById("nav-links");
+      const navAnchors = [...document.querySelectorAll(".nav-links a")];
+      const sections = [...document.querySelectorAll("main section[id]")];
+
+      window.addEventListener(
+        "scroll",
+        () => header.classList.toggle("scrolled", window.scrollY > 12),
+        { passive: true },
+      );
+
+      menuButton.addEventListener("click", () => {
+        const open = navLinks.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(open));
+      });
+
+      navAnchors.forEach((anchor) => {
+        anchor.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Theme switch: follows the system by default; flipping back to the
+      // system's theme clears the saved choice (same key as the homepage).
+      const themeToggle = document.getElementById("theme-toggle");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+      const root = document.documentElement;
+      const currentTheme = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
+      const syncThemeUI = () => {
+        const theme = currentTheme();
+        const next = theme === "dark" ? "light" : "dark";
+        themeToggle.setAttribute("aria-label", `Switch to ${next} theme`);
+        themeToggle.title = `Switch to ${next} theme`;
+        document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+          if (root.dataset.theme) {
+            meta.content = theme === "dark" ? "#0e0e10" : "#ffffff";
+          } else {
+            meta.content = meta.media.includes("dark") ? "#0e0e10" : "#ffffff";
+          }
+        });
+      };
+      themeToggle.addEventListener("click", () => {
+        const next = currentTheme() === "dark" ? "light" : "dark";
+        const systemTheme = systemDark.matches ? "dark" : "light";
+        try {
+          if (next === systemTheme) {
+            delete root.dataset.theme;
+            localStorage.removeItem("theme");
+          } else {
+            root.dataset.theme = next;
+            localStorage.setItem("theme", next);
+          }
+        } catch (e) {
+          if (next === systemTheme) delete root.dataset.theme;
+          else root.dataset.theme = next;
+        }
+        syncThemeUI();
+      });
+      systemDark.addEventListener("change", syncThemeUI);
+      syncThemeUI();
+
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+        const sectionObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navAnchors.forEach((anchor) => {
+                  anchor.classList.toggle("active", anchor.getAttribute("href") === `#${entry.target.id}`);
+                });
+              }
+            });
+          },
+          { rootMargin: "-35% 0px -58% 0px", threshold: 0 },
+        );
+        sections.forEach((section) => sectionObserver.observe(section));
+      } else {
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+      }
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
